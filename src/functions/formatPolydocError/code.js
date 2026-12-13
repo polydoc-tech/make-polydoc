@@ -3,7 +3,7 @@ function formatPolydocError(body, fallback) {
     // details: [{ path, message }]. Append them so the scenario log shows which
     // field to fix, not only "Request validation failed".
     var isObject = typeof body === 'object' && body !== null && !Array.isArray(body);
-    var message = isObject ? body.message || body.error || '' : '';
+    var message = isObject && typeof body.message === 'string' ? body.message : '';
     var parts = [];
     var details = isObject && Array.isArray(body.details) ? body.details : [];
     for (var i = 0; i < details.length; i++) {

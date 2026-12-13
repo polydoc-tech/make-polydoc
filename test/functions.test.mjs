@@ -231,9 +231,9 @@ test('formatPolydocError joins several details with a semicolon', () => {
     assert.equal(formatPolydocError(body, FALLBACK), 'Request validation failed. Please check the request body against the API documentation. (a: bad; b: worse)');
 });
 
-test('formatPolydocError keeps the message, then error, then the fallback', () => {
+test('formatPolydocError keeps the message, else the fallback', () => {
     assert.equal(formatPolydocError({ message: 'Template with ID xxx-xxx not found', details: [] }, FALLBACK), 'Template with ID xxx-xxx not found');
-    assert.equal(formatPolydocError({ error: 'Bad Request' }, FALLBACK), 'Bad Request');
+    assert.equal(formatPolydocError({ error: 'Bad Request' }, FALLBACK), FALLBACK);
     assert.equal(formatPolydocError({}, FALLBACK), FALLBACK);
     assert.equal(formatPolydocError('not json', FALLBACK), FALLBACK);
 });
