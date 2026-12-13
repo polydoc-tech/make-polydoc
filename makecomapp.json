@@ -87,6 +87,12 @@
                     "code": "src/functions/buildPolydocOutput/code.js",
                     "test": "src/functions/buildPolydocOutput/test.js"
                 }
+            },
+            "formatPolydocError": {
+                "codeFiles": {
+                    "code": "src/functions/formatPolydocError/code.js",
+                    "test": "src/functions/formatPolydocError/test.js"
+                }
             }
         },
         "webhook": {}

@@ -54,7 +54,7 @@ reference connector ([n8n-nodes-polydoc](https://github.com/polydoc-tech/n8n-nod
 PolyDoc connector sends identical payloads.
 
 ```bash
-npm test     # unit tests for the IML functions (mergeDeep, buildPolydocBody, buildPolydocOutput)
+npm test     # unit tests for the IML functions (mergeDeep, buildPolydocBody, buildPolydocOutput, formatPolydocError)
 npm run smoke   # live sandbox smoke test against the real API (needs an API key)
 ```
 
