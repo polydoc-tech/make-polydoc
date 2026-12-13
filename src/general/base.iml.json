@@ -6,7 +6,7 @@
   },
   "response": {
     "error": {
-      "400": { "message": "[400] {{ifempty(body.message; 'PolyDoc rejected the request. Check your source and options.')}}" },
+      "400": { "message": "[400] {{formatPolydocError(body; 'PolyDoc rejected the request. Check your source and options.')}}" },
       "401": { "message": "[401] Invalid PolyDoc API key. Check the key in your connection (dashboard.polydoc.tech, API Keys)." },
       "403": { "message": "[403] This PolyDoc account is disabled. Contact hello@polydoc.tech." },
       "413": { "message": "[413] The request is too large. Reduce the source size." },

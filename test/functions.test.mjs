@@ -8,13 +8,13 @@ import { dirname, join } from 'node:path';
 // into one shared scope, exactly as Make evaluates them, so buildPolydocBody
 // can call mergeDeep. This tests the real deployed code, not a copy.
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'functions');
-const sources = ['mergeDeep', 'buildPolydocBody', 'buildPolydocOutput']
+const sources = ['mergeDeep', 'buildPolydocBody', 'buildPolydocOutput', 'formatPolydocError']
     .map((name) => readFileSync(join(root, name, 'code.js'), 'utf8'))
     .join('\n');
 
 // eslint-disable-next-line no-new-func
-const { mergeDeep, buildPolydocBody, buildPolydocOutput } = new Function(
-    sources + '\nreturn { mergeDeep, buildPolydocBody, buildPolydocOutput };'
+const { mergeDeep, buildPolydocBody, buildPolydocOutput, formatPolydocError } = new Function(
+    sources + '\nreturn { mergeDeep, buildPolydocBody, buildPolydocOutput, formatPolydocError };'
 )();
 
 test('mergeDeep merges nested objects without losing sibling keys', () => {
@@ -209,4 +209,36 @@ test('buildPolydocOutput passes JSON through for non-download delivery', () => {
     const json = { conversionId: 'abc' };
     assert.deepEqual(buildPolydocOutput('pdf', 'cloudStorage', json, '', null), json);
     assert.deepEqual(buildPolydocOutput('einvoice', 'webhook', json, '', null), json);
+});
+
+const FALLBACK = 'PolyDoc rejected the request. Check your source and options.';
+const VALIDATION_400 = {
+    success: false,
+    message: 'Request validation failed. Please check the request body against the API documentation.',
+    error: 'Bad Request',
+    details: [{ path: 'eInvoice.invoice.issueDate', message: "must have required property 'issueDate'" }],
+};
+
+test('formatPolydocError appends the validation details to the message', () => {
+    assert.equal(
+        formatPolydocError(VALIDATION_400, FALLBACK),
+        "Request validation failed. Please check the request body against the API documentation. (eInvoice.invoice.issueDate: must have required property 'issueDate')"
+    );
+});
+
+test('formatPolydocError joins several details with a semicolon', () => {
+    const body = { ...VALIDATION_400, details: [{ path: 'a', message: 'bad' }, { path: 'b', message: 'worse' }] };
+    assert.equal(formatPolydocError(body, FALLBACK), 'Request validation failed. Please check the request body against the API documentation. (a: bad; b: worse)');
+});
+
+test('formatPolydocError keeps the message, then error, then the fallback', () => {
+    assert.equal(formatPolydocError({ message: 'Template with ID xxx-xxx not found', details: [] }, FALLBACK), 'Template with ID xxx-xxx not found');
+    assert.equal(formatPolydocError({ error: 'Bad Request' }, FALLBACK), 'Bad Request');
+    assert.equal(formatPolydocError({}, FALLBACK), FALLBACK);
+    assert.equal(formatPolydocError('not json', FALLBACK), FALLBACK);
+});
+
+test('the 400 error message in base.iml.json goes through formatPolydocError', () => {
+    const base = JSON.parse(readFileSync(join(root, '..', 'general', 'base.iml.json'), 'utf8'));
+    assert.match(base.response.error['400'].message, /^\[400\] \{\{formatPolydocError\(body; /);
 });
