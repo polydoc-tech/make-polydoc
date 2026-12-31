@@ -2,16 +2,15 @@
   "name": "make-polydoc",
   "version": "1.0.0",
   "private": true,
-  "description": "PolyDoc custom app for Make: convert HTML or URLs to PDF, capture screenshots, and generate EU e-invoices (Factur-X / ZUGFeRD).",
+  "description": "PolyDoc custom app for Make: convert HTML or URLs to PDF, including tagged PDFs, and capture screenshots.",
   "keywords": [
     "make",
     "polydoc",
     "pdf",
     "html-to-pdf",
     "screenshot",
-    "e-invoice",
-    "factur-x",
-    "zugferd"
+    "tagged-pdf",
+    "accessibility"
   ],
   "license": "MIT",
   "author": {
