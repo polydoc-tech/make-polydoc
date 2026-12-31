@@ -18,7 +18,7 @@
       },
       "metadata": {
         "designer": { "x": 0, "y": 0 },
-        "notes": "POST or map your invoice data into Invoice Data (JSON). The result is a hybrid PDF/A-3 (human-readable PDF plus embedded EN 16931 XML). Include payment terms or a due date and a seller tax ID for standard VAT, or validation returns 422. PolyDoc generates the compliant document; Peppol transmission, archiving and tax reporting are separate."
+        "notes": "POST or map your invoice data into Invoice Data (JSON). The result is a hybrid PDF/A-3 (human-readable PDF plus embedded EN 16931 XML). Include payment terms or a due date and a seller tax ID for standard VAT, or validation returns 422. PolyDoc generates the e-invoice; Peppol transmission, archiving and tax reporting are separate."
       }
     }
   ],

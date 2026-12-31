@@ -2,7 +2,7 @@
 
 A custom [Make](https://www.make.com) app for [PolyDoc](https://polydoc.tech), the
 REST API that converts HTML or URLs to **PDF**, captures **screenshots**, and
-generates EU-compliant **e-invoices** (Factur-X / ZUGFeRD hybrid PDF/A-3).
+generates **e-invoices** (Factur-X / ZUGFeRD hybrid PDF/A-3).
 
 One app, three modules:
 
